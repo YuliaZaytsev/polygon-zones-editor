@@ -1,0 +1,28 @@
+@let current = state();
+<canvas
+  #canvas
+  role="img"
+  aria-label="Elevated view of a traffic intersection with marked lanes and pedestrian crossings"
+  [attr.aria-hidden]="!imageReady()"
+  [attr.tabindex]="imageReady() ? 0 : null"
+  [class.drawing]="canDraw()"
+  (click)="addVertex($event)"
+  (pointermove)="movePointer($event)"
+  (pointerleave)="clearPointer()"
+  (pointercancel)="clearPointer()"
+  (window:scroll)="clearPointer()"
+  (window:resize)="clearPointer()"
+></canvas>
+@if (current.status === 'loading') {
+  <div class="message" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    Loading image…
+  </div>
+} @else if (current.status === 'error') {
+  <div class="message">
+    <span role="alert">{{ messages[current.reason] }}</span>
+    <button class="retry" type="button" aria-label="Retry loading the image" (click)="retry()">
+      Retry
+    </button>
+  </div>
+}

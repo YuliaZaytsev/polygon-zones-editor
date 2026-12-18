@@ -1,0 +1,43 @@
+{
+  "name": "polygon-zones-web",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "lint": "eslint src --max-warnings=0",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --config .prettierrc.json --write . ../shared ../README.md",
+    "format:check": "prettier --config .prettierrc.json --check . ../shared ../README.md",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || ^24.0.0"
+  },
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.33",
+    "@angular/cli": "^21.2.33",
+    "@angular/compiler-cli": "^21.2.0",
+    "@eslint/js": "^10.0.1",
+    "angular-eslint": "^21.4.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.0.8"
+  }
+}

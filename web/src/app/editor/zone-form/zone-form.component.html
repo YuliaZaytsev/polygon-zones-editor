@@ -1,0 +1,101 @@
+<section
+  aria-labelledby="new-zone-heading"
+  tabindex="-1"
+  (keydown)="$event.key === 'Escape' && !$event.isComposing ? cancel() : null"
+>
+  <div class="heading">
+    <h2 id="new-zone-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7 17 3l4 14-12 4Z" />
+        <circle cx="4" cy="7" r="2" />
+        <circle cx="17" cy="3" r="2" />
+        <circle cx="21" cy="17" r="2" />
+        <circle cx="9" cy="21" r="2" />
+      </svg>
+      New zone
+    </h2>
+    <span class="count" role="status" [class.invalid]="store.geometryError()"
+      >{{ store.vertexCount() }} {{ store.vertexCount() === 1 ? 'vertex' : 'vertices' }}</span
+    >
+    <span
+      class="hint"
+      id="zone-hint"
+      role="status"
+      [class.error]="store.geometryError() && !confirming()"
+    >
+      @if (confirming()) {
+        <strong>Discard this draft?</strong>
+      } @else {
+        @if (store.geometryError()) {
+          <span class="warning" aria-hidden="true">!</span>
+        }
+        {{ hint() }}
+      }
+    </span>
+  </div>
+  <form class="controls" (submit)="submit($event)">
+    <div class="field">
+      <div class="label-row">
+        <label for="zone-name">Zone name</label>
+        <span class="error" id="name-error" role="status">
+          @if (nameError()) {
+            <span class="warning" aria-hidden="true">!</span>
+            {{ nameError() }}
+          }
+        </span>
+      </div>
+      <input
+        #nameInput
+        id="zone-name"
+        type="text"
+        placeholder="Enter a zone name"
+        autocomplete="off"
+        [value]="store.draftName()"
+        [attr.aria-invalid]="nameError() ? 'true' : null"
+        [attr.aria-describedby]="nameError() ? 'name-error' : null"
+        (focus)="nameActive = true"
+        (pointerdown)="nameActive = true"
+        (blur)="onBlur()"
+        (keydown.enter)="view.detectChanges()"
+        (compositionstart)="composing = true"
+        (compositionend)="composing = false"
+        (input)="onInput(nameInput.value)"
+        (paste)="onPaste($event)"
+      />
+    </div>
+    <div class="actions">
+      @if (confirming()) {
+        <button type="button" #cancelButton aria-describedby="zone-hint" (click)="cancel()">
+          Cancel
+        </button>
+        <button type="button" class="discard" (click)="discard()">Discard</button>
+      } @else {
+        <button type="button" [disabled]="!store.canUndo()" (click)="undo()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2" />
+          </svg>
+          Undo
+        </button>
+        <button
+          type="button"
+          #clearButton
+          [disabled]="store.isDraftEmpty()"
+          (click)="confirmClear()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m3 13 10-10a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-9 9H7l-4-4a2 2 0 0 1 0-3ZM7 9l9 9M12 20h10"
+            />
+          </svg>
+          Clear
+        </button>
+        <button type="submit" class="save" [disabled]="!imageReady() || !store.canSave()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 12 5 5L20 6" />
+          </svg>
+          Save zone
+        </button>
+      }
+    </div>
+  </form>
+</section>

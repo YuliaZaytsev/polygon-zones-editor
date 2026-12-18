@@ -1,0 +1,84 @@
+<header>
+  <img src="favicon.svg" width="48" height="48" alt="" />
+  <h1>Polygon Zones Editor</h1>
+</header>
+
+<main [style.--image-ratio]="imageRatio">
+  <div class="editor" tabindex="-1" (keydown)="onWorkspaceKey($event, workspace)">
+    <section
+      #workspace
+      class="workspace"
+      aria-label="Image workspace"
+      tabindex="-1"
+      [style.aspect-ratio]="imageRatio"
+    >
+      <app-zone-canvas
+        #drawing
+        [polygons]="store.polygons()"
+        [pendingPoints]="store.pendingCreate()?.draft?.points"
+        [highlightedId]="confirmingId() ?? highlightedId()"
+        [points]="store.draftPoints"
+        [invalid]="store.geometryError() !== null"
+        [vertexLimitReached]="store.isVertexLimitReached"
+        (vertexAdded)="store.addVertex($event)"
+        (firstVertexClicked)="form().focusName()"
+        (retrying)="workspace.focus()"
+      />
+    </section>
+    <app-zone-form [imageReady]="drawing.imageReady()" (save)="save()" />
+  </div>
+  <aside aria-label="Zone activity" [class.compact]="store.failedCreates().length > 1">
+    <section class="saved" aria-labelledby="zones-heading">
+      @let collection = store.collection();
+      <div class="zones-heading">
+        <h2 #savedHeading tabindex="-1" id="zones-heading">Saved zones</h2>
+        @if (collection.status === 'ready') {
+          <output aria-label="Saved zone count">{{ store.count() }}</output>
+          @if (store.isSaving()) {
+            <span class="saving" aria-hidden="true">Saving…</span>
+          }
+        }
+      </div>
+      @switch (collection.status) {
+        @case ('loading') {
+          <p role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            Loading zones…
+          </p>
+        }
+        @case ('ready') {
+          @if (store.count() === 0) {
+            <p role="status">No saved zones yet.</p>
+          } @else {
+            <app-zone-list
+              [polygons]="store.polygons()"
+              [highlightedId]="highlightedId()"
+              [(confirmingId)]="confirmingId"
+              [canDelete]="store.writesEnabled()"
+              [imageReady]="drawing.imageReady()"
+              [deletions]="store.deletions()"
+              (deleteZone)="store.deleteZone($event)"
+              (highlightChange)="highlightedId.set($event)"
+            />
+          }
+        }
+        @case ('error') {
+          <p role="alert">{{ loadErrors[collection.reason] }}</p>
+          <button
+            class="retry"
+            type="button"
+            aria-label="Retry loading zones"
+            (click)="savedHeading.focus(); store.retry()"
+          >
+            Retry
+          </button>
+        }
+      }
+    </section>
+    <app-zone-activity
+      [savedName]="savedName()"
+      (restore)="restore($event)"
+      (focusSavedHeading)="savedHeading.focus()"
+    />
+  </aside>
+</main>

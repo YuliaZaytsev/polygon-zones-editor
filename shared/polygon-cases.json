@@ -1,0 +1,609 @@
+[
+  {
+    "id": "valid_triangle",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "rectangle_clockwise",
+    "name": "Parking",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 500, "y": 100 },
+      { "x": 500, "y": 300 },
+      { "x": 100, "y": 300 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "rectangle_counterclockwise",
+    "name": "Parking",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 100, "y": 300 },
+      { "x": 500, "y": 300 },
+      { "x": 500, "y": 100 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "concave_l_shape",
+    "name": "Corner",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 500, "y": 100 },
+      { "x": 500, "y": 200 },
+      { "x": 200, "y": 200 },
+      { "x": 200, "y": 500 },
+      { "x": 100, "y": 500 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "fractional_vertices",
+    "name": "Ramp",
+    "points": [
+      { "x": 100.25, "y": 150.5 },
+      { "x": 400.75, "y": 100.25 },
+      { "x": 300.5, "y": 350.75 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "vertices_on_image_edges",
+    "name": "Junction",
+    "points": [
+      { "x": 960, "y": 0 },
+      { "x": 1920, "y": 540 },
+      { "x": 960, "y": 1080 },
+      { "x": 0, "y": 540 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "full_image_boundary",
+    "name": "Entire image",
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 1920, "y": 0 },
+      { "x": 1920, "y": 1080 },
+      { "x": 0, "y": 1080 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "collinear_continuation_at_side_and_closure",
+    "name": "Straight sides",
+    "points": [
+      { "x": 300, "y": 100 },
+      { "x": 500, "y": 100 },
+      { "x": 500, "y": 250 },
+      { "x": 500, "y": 400 },
+      { "x": 100, "y": 400 },
+      { "x": 100, "y": 100 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "thin_rectangle",
+    "name": "Lane marking",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 1100, "y": 100 },
+      { "x": 1100, "y": 100.25 },
+      { "x": 100, "y": 100.25 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "empty_vertices",
+    "name": "Bus Lane",
+    "points": [],
+    "expectedError": "too_few_vertices"
+  },
+  {
+    "id": "one_vertex",
+    "name": "Bus Lane",
+    "points": [{ "x": 100, "y": 100 }],
+    "expectedError": "too_few_vertices"
+  },
+  {
+    "id": "two_vertices",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 }
+    ],
+    "expectedError": "too_few_vertices"
+  },
+  {
+    "id": "consecutive_duplicate",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "duplicate_vertex"
+  },
+  {
+    "id": "nonconsecutive_duplicate",
+    "name": "Shared corner",
+    "points": [
+      { "x": 300, "y": 300 },
+      { "x": 100, "y": 300 },
+      { "x": 300, "y": 100 },
+      { "x": 300, "y": 300 },
+      { "x": 500, "y": 300 },
+      { "x": 300, "y": 500 }
+    ],
+    "expectedError": "duplicate_vertex"
+  },
+  {
+    "id": "repeated_closing_vertex",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 },
+      { "x": 100, "y": 100 }
+    ],
+    "expectedError": "duplicate_vertex"
+  },
+  {
+    "id": "fully_collinear",
+    "name": "Diagonal",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 200, "y": 200 },
+      { "x": 300, "y": 300 }
+    ],
+    "expectedError": "zero_area"
+  },
+  {
+    "id": "bowtie_zero_signed_area",
+    "name": "Crossing",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 400 },
+      { "x": 100, "y": 400 },
+      { "x": 400, "y": 100 }
+    ],
+    "expectedError": "self_intersection"
+  },
+  {
+    "id": "crossing_nonzero_signed_area",
+    "name": "Unequal lobes",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 400 },
+      { "x": 100, "y": 400 },
+      { "x": 250, "y": 100 }
+    ],
+    "expectedError": "self_intersection"
+  },
+  {
+    "id": "crossing_implicit_closing_edge",
+    "name": "Closing crossing",
+    "points": [
+      { "x": 300, "y": 100 },
+      { "x": 600, "y": 300 },
+      { "x": 100, "y": 300 },
+      { "x": 300, "y": 500 }
+    ],
+    "expectedError": "self_intersection"
+  },
+  {
+    "id": "vertex_on_nonadjacent_edge",
+    "name": "Touch",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 500, "y": 100 },
+      { "x": 500, "y": 400 },
+      { "x": 300, "y": 100 },
+      { "x": 100, "y": 400 }
+    ],
+    "expectedError": "self_touching"
+  },
+  {
+    "id": "nonadjacent_collinear_overlap",
+    "name": "Shared segment",
+    "points": [
+      { "x": 100, "y": 300 },
+      { "x": 500, "y": 300 },
+      { "x": 500, "y": 600 },
+      { "x": 200, "y": 600 },
+      { "x": 200, "y": 300 },
+      { "x": 400, "y": 300 },
+      { "x": 400, "y": 100 },
+      { "x": 100, "y": 100 }
+    ],
+    "expectedError": "overlapping_edges"
+  },
+  {
+    "id": "adjacent_backtracking",
+    "name": "Reversal",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 500, "y": 100 },
+      { "x": 300, "y": 100 },
+      { "x": 300, "y": 400 },
+      { "x": 100, "y": 400 }
+    ],
+    "expectedError": "overlapping_edges"
+  },
+  {
+    "id": "backtracking_at_closure",
+    "name": "Closing reversal",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 400, "y": 400 },
+      { "x": 250, "y": 400 },
+      { "x": 250, "y": 100 }
+    ],
+    "expectedError": "overlapping_edges"
+  },
+  {
+    "id": "x_below_zero",
+    "name": "Left",
+    "points": [
+      { "x": -0.25, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "coordinate_out_of_bounds"
+  },
+  {
+    "id": "y_below_zero",
+    "name": "Top",
+    "points": [
+      { "x": 100, "y": -0.25 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "coordinate_out_of_bounds"
+  },
+  {
+    "id": "x_above_width",
+    "name": "Right",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 1920.25, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "coordinate_out_of_bounds"
+  },
+  {
+    "id": "y_above_height",
+    "name": "Bottom",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 1080.25 }
+    ],
+    "expectedError": "coordinate_out_of_bounds"
+  },
+  {
+    "id": "numeric_string_x",
+    "name": "Bus Lane",
+    "points": [
+      { "x": "100", "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "invalid_coordinate"
+  },
+  {
+    "id": "boolean_y",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": true },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "invalid_coordinate"
+  },
+  {
+    "id": "null_x",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": null, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "invalid_coordinate"
+  },
+  {
+    "id": "name_single_character",
+    "name": "A",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "name_80_code_points",
+    "name": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "name_81_code_points",
+    "name": "abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijk",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_too_long"
+  },
+  {
+    "id": "name_empty",
+    "name": "",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_required"
+  },
+  {
+    "id": "name_whitespace_only",
+    "name": "  \t  ",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_required"
+  },
+  {
+    "id": "name_trim_outer_spaces",
+    "name": "  Bus Lane  ",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null,
+    "expectedName": "Bus Lane"
+  },
+  {
+    "id": "name_preserve_internal_whitespace",
+    "name": "\tWest  Bus\tLane  ",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null,
+    "expectedName": "West  Bus\tLane"
+  },
+  {
+    "id": "name_hebrew",
+    "name": "נתיב אוטובוס",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "name_cyrillic",
+    "name": "Полоса движения",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "name_emoji",
+    "name": "Parking 🚗",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "name_80_emoji",
+    "name": "🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "name_81_emoji",
+    "name": "🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗🚗",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_too_long"
+  },
+  {
+    "id": "name_embedded_lf",
+    "name": "Bus\nLane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_line_break"
+  },
+  {
+    "id": "name_embedded_cr",
+    "name": "Bus\rLane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_line_break"
+  },
+  {
+    "id": "name_embedded_crlf",
+    "name": "Bus\r\nLane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_line_break"
+  },
+  {
+    "id": "name_leading_lf",
+    "name": "\nBus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_line_break"
+  },
+  {
+    "id": "name_trailing_cr",
+    "name": "Bus Lane\r",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": "name_line_break"
+  },
+  {
+    "id": "name_html_like_text",
+    "name": "<b>Bus Lane</b>",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 350 }
+    ],
+    "expectedError": null
+  },
+  {
+    "id": "precedence_name_before_count",
+    "name": "",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 }
+    ],
+    "expectedError": "name_required"
+  },
+  {
+    "id": "precedence_count_before_coordinate",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 1920.25, "y": 100 }
+    ],
+    "expectedError": "too_few_vertices"
+  },
+  {
+    "id": "precedence_bounds_before_duplicate",
+    "name": "Bus Lane",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 400, "y": 100 },
+      { "x": 250, "y": 1080.25 }
+    ],
+    "expectedError": "coordinate_out_of_bounds"
+  },
+  {
+    "id": "precedence_independent_touch_before_overlap",
+    "name": "Touch and overlap",
+    "points": [
+      { "x": 100, "y": 100 },
+      { "x": 500, "y": 100 },
+      { "x": 300, "y": 100 },
+      { "x": 300, "y": 400 },
+      { "x": 100, "y": 400 },
+      { "x": 100, "y": 200 },
+      { "x": 200, "y": 400 },
+      { "x": 250, "y": 200 }
+    ],
+    "expectedError": "self_touching"
+  },
+  {
+    "id": "crossing_with_touch_and_backtracking",
+    "name": "Zone",
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 6, "y": 0 },
+      { "x": 4, "y": 0 },
+      { "x": 4, "y": 4 },
+      { "x": 0, "y": 4 },
+      { "x": 0, "y": 1 },
+      { "x": 2, "y": 4 },
+      { "x": 3, "y": 1 },
+      { "x": 1, "y": 3.5 }
+    ],
+    "expectedError": "self_intersection"
+  },
+  {
+    "id": "touch_on_overlapped_edge",
+    "name": "Zone",
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 6, "y": 0 },
+      { "x": 4, "y": 0 },
+      { "x": 4, "y": 4 },
+      { "x": 2, "y": 0 },
+      { "x": 0, "y": 4 }
+    ],
+    "expectedError": "self_touching"
+  },
+  {
+    "id": "crossing_just_inside_endpoint",
+    "name": "Zone",
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 1, "y": 1 },
+      { "x": 1.0000000000000002, "y": 0.9999999999999998 },
+      { "x": 0.5, "y": 0.9999999999999998 }
+    ],
+    "expectedError": "self_intersection"
+  },
+  {
+    "id": "near_collinear_triangle",
+    "name": "Zone",
+    "points": [
+      { "x": 0, "y": 0 },
+      { "x": 1, "y": 1 },
+      { "x": 2, "y": 2.000000000000001 }
+    ],
+    "expectedError": "zero_area"
+  },
+  {
+    "id": "tiny_translated_triangle",
+    "name": "Zone",
+    "points": [
+      { "x": 1800, "y": 900 },
+      { "x": 1800.0000000009313, "y": 900 },
+      { "x": 1800, "y": 900.0000000009313 }
+    ],
+    "expectedError": null
+  }
+]

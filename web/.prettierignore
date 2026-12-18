@@ -1,0 +1,9 @@
+node_modules/
+.angular/
+.cache/
+dist/
+out-tsc/
+coverage/
+generated/
+*.generated.*
+package-lock.json

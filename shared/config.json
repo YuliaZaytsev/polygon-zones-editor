@@ -1,0 +1,7 @@
+{
+  "imageWidth": 1920,
+  "imageHeight": 1080,
+  "minVertices": 3,
+  "maxVertices": 100,
+  "maxNameLength": 80
+}

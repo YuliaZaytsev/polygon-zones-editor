@@ -1,0 +1,68 @@
+<ul>
+  @for (polygon of polygons(); track polygon.id) {
+    @let id = polygon.id;
+    @let label = polygon.name + ', zone ' + id;
+    @let state = deletions().get(id);
+    <li
+      #row
+      tabindex="0"
+      [class.highlighted]="highlightedId() === id"
+      (pointerenter)="hover($event, id)"
+      (pointermove)="hover($event, id)"
+      (pointerleave)="hover($event, null)"
+      (pointercancel)="hover($event, null)"
+      (pointerdown)="preventTouchFocus($event)"
+      (focusin)="focusRow(id)"
+      (focusout)="focusRow(null)"
+    >
+      <span class="dot" aria-hidden="true" [style.background-color]="color(id)"></span>
+      <bdi [id]="'zone-' + id">{{ polygon.name }}</bdi>
+      @if (state === 'pending') {
+        <span role="status"><span class="spinner" aria-hidden="true"></span>Deleting…</span>
+      } @else if (confirmingId() === id) {
+        <div class="confirm" tabindex="-1" (keydown.escape)="prompt(row, null)">
+          <strong [id]="'question-' + id">{{
+            imageReady() ? 'Delete zone?' : 'Delete zone #' + id + '?'
+          }}</strong>
+          <button
+            type="button"
+            class="danger"
+            [disabled]="!canDelete()"
+            [attr.aria-label]="'Delete ' + label"
+            (click)="confirm(row, id)"
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            [attr.aria-describedby]="'question-' + id + ' zone-' + id"
+            (click)="prompt(row, null)"
+          >
+            Cancel
+          </button>
+        </div>
+      } @else {
+        <button
+          type="button"
+          [class.icon]="!state"
+          [disabled]="!canDelete()"
+          [attr.aria-label]="(state ? 'Retry deleting ' : 'Delete ') + label"
+          (click)="prompt(row, id)"
+        >
+          @if (state) {
+            Retry
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+            </svg>
+          }
+        </button>
+        @if (state) {
+          <span role="alert">{{
+            state === 'unknown' ? 'Delete status unknown.' : 'Delete rejected.'
+          }}</span>
+        }
+      }
+    </li>
+  }
+</ul>

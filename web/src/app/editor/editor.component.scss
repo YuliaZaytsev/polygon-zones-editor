@@ -1,0 +1,168 @@
+:host {
+  --gutter: clamp(1rem, 2vw, 1.75rem);
+  --header-height: 4rem;
+  --spacing: clamp(0.75rem, 2vh, 1.5rem);
+  --sidebar: 21.25rem;
+  --viewport: 100vh;
+
+  display: block;
+}
+
+@supports (height: 100dvh) {
+  :host {
+    --viewport: 100dvh;
+  }
+}
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 1rem;
+  min-height: var(--header-height);
+  padding: 0.4375rem var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.625rem, 2.5vw, 2rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+}
+
+main {
+  --available: calc(var(--viewport) - var(--header-height) - 2 * var(--spacing));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar);
+  align-items: start;
+  gap: var(--spacing) var(--gutter);
+  padding: var(--spacing) var(--gutter);
+  margin-inline: auto;
+}
+
+@media (width > 60rem) and (height >= 42rem) {
+  main {
+    // Reserve the two-row form and its gap before converting free height to image width.
+    --canvas-height: calc(var(--available) - 8.75rem - var(--spacing));
+    max-width: calc(var(--canvas-height) * var(--image-ratio) + var(--sidebar) + 3 * var(--gutter));
+  }
+
+  aside {
+    // Keep the list viewport independent of pending and recovery messages.
+    --list-height: calc(var(--available) - 15rem);
+    max-height: var(--available);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+.editor {
+  display: grid;
+  gap: var(--spacing);
+  min-width: 0;
+}
+
+aside {
+  min-width: 0;
+  --activity-gap: 0.75rem;
+  --card-padding: 1rem 1.125rem;
+
+  &.compact app-zone-activity {
+    --activity-gap: 0.5rem;
+    --card-padding: 0.625rem 0.875rem;
+  }
+}
+
+app-zone-list {
+  max-height: var(--list-height, 35dvh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.workspace,
+.saved {
+  background: var(--surface);
+  border-radius: var(--card-radius);
+}
+
+.workspace {
+  position: relative;
+  width: 100%;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.saved {
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+}
+
+.zones-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+output {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: var(--border);
+  font-weight: 600;
+}
+
+p {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--text-secondary);
+  margin: 1rem 0 0;
+}
+
+.retry {
+  margin-top: 0.875rem;
+}
+
+.saving {
+  display: none;
+}
+
+@media (max-width: 60rem) {
+  // The detailed live status can be below the fold on a stacked layout.
+  .saving {
+    display: inline;
+    font-size: 0.875rem;
+    color: #203d8c;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  header {
+    column-gap: 0.75rem;
+  }
+
+  img {
+    width: 42px;
+    height: 42px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

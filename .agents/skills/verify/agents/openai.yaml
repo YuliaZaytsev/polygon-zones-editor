@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verify"
+  short_description: "Run quality checks and verify task acceptance criteria"
+
+policy:
+  allow_implicit_invocation: false

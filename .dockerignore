@@ -1,0 +1,32 @@
+# Only application sources, build inputs and runtime configuration enter the context.
+**
+!shared/config.json
+!api/pyproject.toml
+!api/uv.lock
+!api/alembic.ini
+!api/app/**/*.py
+!api/migrations/env.py
+!api/migrations/versions/*.py
+!web/package.json
+!web/package-lock.json
+!web/angular.json
+!web/tsconfig.json
+!web/tsconfig.app.json
+!web/src/**
+!web/public/favicon.svg
+!web/nginx.conf
+
+# Also exclude local files nested inside a source directory.
+**/.*
+**/.*/**
+**/node_modules/**
+**/coverage/**
+**/dist/**
+**/secrets/**
+**/venv/**
+**/__pycache__/**
+**/*.key
+**/*.pem
+**/*.db*
+**/*.sqlite*
+**/*.spec.ts

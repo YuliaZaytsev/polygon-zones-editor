@@ -1,0 +1,149 @@
+<div aria-live="polite" aria-atomic="true">
+  @if (store.pendingCreate(); as pending) {
+    <div class="feedback">
+      <span class="spinner" aria-hidden="true"></span>
+      <div>
+        <strong
+          >Saving <bdi>{{ pending.draft.name }}</bdi>…</strong
+        >
+        <p>You can keep drawing.</p>
+      </div>
+    </div>
+  } @else if (savedName(); as name) {
+    <div class="feedback success">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </svg>
+      <strong
+        ><bdi>{{ name }}</bdi> saved</strong
+      >
+    </div>
+  }
+</div>
+@let failures = store.failedCreates();
+@let check = store.reconciliation();
+<div aria-live="polite" aria-relevant="additions">
+  @if (failures.length || store.hasUnknown() || check !== 'idle') {
+    <section aria-labelledby="activity-heading">
+      <h2 #heading id="activity-heading" tabindex="-1">
+        @if (failures.length || check === 'idle') {
+          Needs attention
+          @if (failures.length) {
+            <span>{{ failures.length }}</span>
+          }
+        } @else {
+          Saved zones check
+        }
+      </h2>
+
+      @if (check === 'error') {
+        <p class="danger">Couldn’t refresh saved zones.</p>
+        <p>Your draft is safe. Retry to enable saving and deleting.</p>
+      } @else if (check === 'loading') {
+        <div class="checking">
+          <span class="spinner" aria-hidden="true"></span>Checking saved zones…
+        </div>
+        <p>You can keep editing while we check.</p>
+      } @else if (store.hasUnknownDelete()) {
+        <p>We couldn’t confirm a deletion.</p>
+      }
+      @if (check !== 'loading' && (check === 'error' || store.hasUnknown())) {
+        @if (!store.canReconcile()) {
+          <p>Wait for pending saves and deletions to finish before checking.</p>
+        }
+        <button
+          class="check"
+          type="button"
+          [disabled]="!store.canReconcile()"
+          (click)="checkZones(heading)"
+        >
+          {{ check === 'error' ? 'Retry check' : 'Check saved zones' }}
+        </button>
+      }
+
+      @for (failure of failures; track failure.operationId) {
+        @let id = failure.operationId;
+        @let name = failure.draft.name;
+        @let label = name + ', submission ' + id;
+        @let prompt = confirmation();
+        <article #card [attr.aria-labelledby]="'submission-' + id">
+          <strong [id]="'submission-' + id"
+            ><bdi>{{ name }}</bdi></strong
+          >
+          @if (prompt && prompt.operationId === id) {
+            @let restoring = prompt.action === 'restore';
+            <p [id]="'warning-' + id">
+              {{
+                restoring
+                  ? 'Retry unchanged to reuse the original save. A changed zone may create a duplicate. Deleting a saved zone ends retry protection.'
+                  : 'Discard this draft? Saved zones will stay unchanged.'
+              }}
+            </p>
+            <div class="actions confirmation" tabindex="-1" (keydown.escape)="cancel(card)">
+              <button
+                type="button"
+                data-action="cancel"
+                [attr.aria-describedby]="'warning-' + id"
+                (click)="cancel(card)"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                [class.primary]="restoring"
+                [class.danger]="!restoring"
+                [attr.aria-label]="(restoring ? 'Restore anyway ' : 'Discard ') + label"
+                (click)="confirm(id)"
+              >
+                {{ restoring ? 'Restore anyway' : 'Discard' }}
+              </button>
+            </div>
+          } @else {
+            @if (failure.status === 'unknown') {
+              <div class="warning">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                Save status unknown
+              </div>
+              <p>Check saved zones first. You can retry unchanged while this page stays open.</p>
+            } @else {
+              <div class="danger">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v6m0 3h.01" />
+                </svg>
+                Save rejected · {{ messages[failure.code] }}
+              </div>
+            }
+            <div class="actions">
+              <button
+                type="button"
+                data-action="restore"
+                [attr.aria-label]="'Restore ' + label"
+                [disabled]="!store.isDraftEmpty()"
+                (click)="ask(failure, 'restore', card)"
+              >
+                Restore
+              </button>
+              <button
+                type="button"
+                class="danger"
+                data-action="discard"
+                [attr.aria-label]="'Discard ' + label"
+                (click)="ask(failure, 'discard', card)"
+              >
+                Discard
+              </button>
+            </div>
+          }
+        </article>
+      }
+      @if (failures.length && !store.isDraftEmpty()) {
+        <p class="help">Save or clear your current draft to restore.</p>
+      }
+    </section>
+  }
+</div>
